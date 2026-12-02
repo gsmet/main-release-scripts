@@ -1,6 +1,8 @@
 #!/bin/bash
 set -x -e
 
+source ./maintenance-param.sh
+
 export VERSION=""
 if [ -f work/newVersion ]; then
   VERSION=$(cat work/newVersion)
@@ -9,7 +11,7 @@ else
   exit 1
 fi
 
-if [ -f work/maintenance ]; then
+if [ "$MAINTENANCE" == "true" ]; then
   echo "JBang catalog should not be updated for maintenance releases, exiting"
   exit 0
 fi

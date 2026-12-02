@@ -248,8 +248,10 @@ But if you want to do it, in the `Run Check Updates script` section of the log, 
 Run:
 
 ```
-./postplatformrelease.java
+./postplatformrelease.java --maintenance=<true|false>
 ```
+
+The maintenance status has to be passed explicitly (`true` if a more recent minor has already been released), as for all the scripts below.
 
 This script:
 
@@ -267,10 +269,10 @@ For other releases, you can continue.
 Run:
 
 ```
-./update-jbang-catalog.sh
+./update-jbang-catalog.sh --maintenance=<true|false>
 ```
 
-It won't do anything for maintenance releases (i.e. releases started with `--maintenance`).
+It won't do anything for maintenance releases.
 
 ## Publish the CLI
 
@@ -279,19 +281,19 @@ It won't do anything for maintenance releases (i.e. releases started with `--mai
 **Do not execute it when releasing old branches**
 
 ```
-./publish-cli.sh
+./publish-cli.sh --maintenance=<true|false>
 ```
 
 ## Update the quickstarts
 
 ```
-./update-quickstarts.sh
+./update-quickstarts.sh --maintenance=<true|false>
 ```
 
 ## Update the documentation
 
 ```
-./update-docs.sh
+./update-docs.sh --maintenance=<true|false>
 ```
 
 ### Update code.quarkus.io
