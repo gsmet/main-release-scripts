@@ -31,6 +31,7 @@ import org.kohsuke.github.GitHubBuilder;
 import org.kohsuke.github.GHReleaseBuilder.MakeLatest;
 
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 @Command(name = "postplatformrelease", mixinStandardHelpOptions = true)
 public class postplatformrelease implements Runnable {
@@ -40,6 +41,9 @@ public class postplatformrelease implements Runnable {
 
     // This doesn't need to be exact, just good enough
     private static final Pattern ANNOTATION_PATTERN = Pattern.compile("((?<!`)@[\\w\\.]+)", Pattern.CASE_INSENSITIVE);
+
+    @Option(names = "--maintenance", description = "Is it a maintenance release?", required = true, arity = "1")
+    boolean maintenance;
 
     @Override
     public void run() {
@@ -76,7 +80,7 @@ public class postplatformrelease implements Runnable {
 
             GHMilestone milestone = milestoneOptional.get();
             List<GHIssue> issues = repository.getIssues(GHIssueState.CLOSED, milestone);
-            MakeLatest makeLatest = Files.exists(Path.of("work/preview")) || Files.exists(Path.of("work/maintenance")) ? MakeLatest.FALSE : MakeLatest.TRUE;
+            MakeLatest makeLatest = Files.exists(Path.of("work/preview")) || maintenance ? MakeLatest.FALSE : MakeLatest.TRUE;
             createOrUpdateRelease(repository, issues, version, makeLatest);
 
             if (isFirstFinal(version) || dot1IsFirstFinalRelease) {

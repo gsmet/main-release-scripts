@@ -1,7 +1,9 @@
 #!/bin/bash
 
+source ./maintenance-param.sh
+
 if [ $# -eq 0 ]; then
-  if [ -f work/maintenance ]; then
+  if [ "$MAINTENANCE" == "true" ]; then
     BRANCH=$(cat work/branch)
   else
     BRANCH="main"

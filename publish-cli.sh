@@ -1,6 +1,8 @@
 #!/bin/bash
 set -x -e
 
+source ./maintenance-param.sh
+
 export VERSION=""
 if [ -f work/newVersion ]; then
   VERSION=$(cat work/newVersion)
@@ -17,12 +19,6 @@ if [ -f work/branch ]; then
   BRANCH=$(cat work/branch)
 else
   BRANCH="main"
-fi
-
-if [ -f work/maintenance ]; then
-  MAINTENANCE="true"
-else
-  MAINTENANCE="false"
 fi
 
 if [ -f work/preview ]; then
